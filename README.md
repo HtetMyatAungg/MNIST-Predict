@@ -1,31 +1,51 @@
 # MNIST-Prediction
-This project is an interface that allows user to draw a number, and a CNN model label the drawing from 0 to 9.
+
+A small CNN that recognises handwritten digits from 0 to 9. I'm building it into a web app where you draw a digit and the model predicts it. The model is trained; the app is in progress.
 
 ## Results
-- Test Accuracy: 97%
-- Parameters: 
-- epochs: 469 (60,000 train sample, batch per epoch = 64)
 
-## Loss Figure
-![loss_f](Loss.png)
+- Test accuracy: about 97.5% on 10,000 unseen images
+- Parameters: 20,490
+- Training: 1 epoch (938 batches, batch size 64)
+- Time: about 16 seconds to train and test on a laptop CPU
 
-Loss figure shows that the model is learning.
+## Loss curve
+
+![Training loss per batch](Loss.png)
+
+The loss starts near 2.3, which is what random guessing between 10 digits gives, and settles around 0.1.
 
 ## Model
-Convolution Layer1 -> ReLU -> Max Pool -> Convolution Layer2 -> ReLU -> Max Pool -> Linear
+
+Conv (16) -> ReLU -> Max Pool -> Conv (32) -> ReLU -> Max Pool -> Flatten -> Linear (10)
+
+## Input format
+
+- Shape: `1, 28, 28` (channel, height, width)
+- Pixel values: 0 to 1
+- Light digit on a dark background
 
 ## How to run
-Activate virtual python environment: `python .venv venv`
 
-Install required packages: `pip install requirement.txt`
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python train.py
+python predict.py
+```
 
-Run Train: `python train.py`
-
-Run Predict: `python predict.py`
+`train.py` downloads MNIST, trains the model and saves it to `model.pt`. `predict.py` loads it and predicts one test image.
 
 ## What I learned
-The MNIST data has to be transformed to a tensor.
-Errors can occur without an error message, such as calling the wrong variable.
+
+- **Code can run and still be wrong.** I expected 938 batches but got 60000. There was no error: I was measuring the dataset instead of the data loader. Now I guess the answer before I run something.
+- **Bugs can hide until the data is used.** I forgot the tensor transform, but counting batches still worked. It only crashed when the loader fetched its first images.
+- **Most tensor operations return a new tensor.** My first `forward` didn't save each layer's output, so every result was thrown away.
 
 ## Next
-ONNX->API->web app->deployment
+
+- [ ] Export to ONNX
+- [ ] Prediction API
+- [ ] Drawing web app
+- [ ] Docker and deployment
