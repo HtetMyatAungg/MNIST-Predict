@@ -47,7 +47,7 @@ python export.py # Export trained model to ONNX format
 
 ## Next
 
-- [/] Export to ONNX
+- [x] Export to ONNX
 - [ ] Prediction API
 - [ ] Drawing web app
 - [ ] Docker and deployment
