@@ -31,21 +31,23 @@ Conv (16) -> ReLU -> Max Pool -> Conv (32) -> ReLU -> Max Pool -> Flatten -> Lin
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-python train.py
-python predict.py
+python train.py # Training CNN model on MNIST dataset, and saving the model weights.
+python predict.py # Used to check if the output from the trained model is correct
+python export.py # Export trained model to ONNX format
 ```
 
-`train.py` downloads MNIST, trains the model and saves it to `model.pt`. `predict.py` loads it and predicts one test image.
+`train.py` downloads MNIST, trains the model and saves it to `model.pt`. `predict.py` loads it and predicts one test image. `export.py` loads the model and exports it to `model.onnx` format.
 
 ## What I learned
 
 - **Code can run and still be wrong.** I expected 938 batches but got 60000. There was no error: I was measuring the dataset instead of the data loader. Now I guess the answer before I run something.
 - **Bugs can hide until the data is used.** I forgot the tensor transform, but counting batches still worked. It only crashed when the loader fetched its first images.
 - **Most tensor operations return a new tensor.** My first `forward` didn't save each layer's output, so every result was thrown away.
+- **ONNX (Open Neural Network Exchange) is the industry standard for deploying models to production using different format.**
 
 ## Next
 
-- [ ] Export to ONNX
+- [/] Export to ONNX
 - [ ] Prediction API
 - [ ] Drawing web app
 - [ ] Docker and deployment
