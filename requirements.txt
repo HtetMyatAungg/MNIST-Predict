@@ -21,3 +21,5 @@ torch==2.16.0+cpu
 torchvision==0.29.2+cpu
 typing_extensions==4.16.0
 tzdata==2026.6
+onnx==1.24.0
+onnxscript==0.7.2
