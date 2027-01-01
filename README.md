@@ -43,7 +43,7 @@ python export.py # Export trained model to ONNX format
 - **Code can run and still be wrong.** I expected 938 batches but got 60000. There was no error: I was measuring the dataset instead of the data loader. Now I guess the answer before I run something.
 - **Bugs can hide until the data is used.** I forgot the tensor transform, but counting batches still worked. It only crashed when the loader fetched its first images.
 - **Most tensor operations return a new tensor.** My first `forward` didn't save each layer's output, so every result was thrown away.
-- **ONNX (Open Neural Network Exchange) is the industry standard for deploying models to production using different format.**
+- **ONNX (Open Neural Network Exchange) is used for deploying models to production using different format.** My first export had an error, and I had to check if onnx and onnxscript was installed properly, and found onnxscript version was old and did not export with dynamo.
 
 ## Next
 
