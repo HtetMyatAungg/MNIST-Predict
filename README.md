@@ -34,6 +34,7 @@ pip install -r requirements.txt
 python train.py # Training CNN model on MNIST dataset, and saving the model weights.
 python predict.py # Used to check if the output from the trained model is correct
 python export.py # Export trained model to ONNX format
+python compare_onnx # To check the scores between both pytorch and onnx models are close
 ```
 
 `train.py` downloads MNIST, trains the model and saves it to `model.pt`. `predict.py` loads it and predicts one test image. `export.py` loads the model and exports it to `model.onnx` format.
@@ -44,6 +45,7 @@ python export.py # Export trained model to ONNX format
 - **Bugs can hide until the data is used.** I forgot the tensor transform, but counting batches still worked. It only crashed when the loader fetched its first images.
 - **Most tensor operations return a new tensor.** My first `forward` didn't save each layer's output, so every result was thrown away.
 - **ONNX (Open Neural Network Exchange) is used for deploying models to production using different format.** My first export had an error, and I had to check if onnx and onnxscript was installed properly, and found onnxscript version was old and did not export with dynamo.
+- **ONNX runtime is used to prove onnx export didn't change the model** It doesn't measure the accuracy of the models, it measures how the scores difference between each models.
 
 ## Next
 
